@@ -20,10 +20,10 @@
     "@fastify/cookie": "^11.1.5",
     "@fastify/helmet": "^13.2.0",
     "@fastify/rate-limit": "^11.2.1",
-    "@fastify/static": "^10.1.8",
+    "@fastify/static": "^11.0.0",
     "@google/genai": "^2.32.0",
     "better-sqlite3": "^13.0.3",
-    "fast-xml-parser": "^5.11.2",
+    "fast-xml-parser": "^5.12.1",
     "fastify": "^5.12.7",
     "google-auth-library": "^11.3.2",
     "zod": "^4.6.7"
@@ -39,15 +39,15 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "concurrently": "^10.0.6",
-    "eslint": "^10.13.0",
+    "eslint": "^10.17.0",
     "jsdom": "^29.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.1",
-    "vite": "^8.3.5",
-    "vitest": "^4.1.11"
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
+    "vitest": "^4.1.12"
   }
 }
