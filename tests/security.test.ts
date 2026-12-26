@@ -1,4 +1,6 @@
-import { describe, it, expect, afterAll, beforeAll } from 'vitest';
+import { describe, it, expect, afterAll, beforeAll, vi } from 'vitest';
+import http from 'node:http';
+import dns from 'node:dns';
 import { isBlockedIp, normalizeUserUrl, validateUrl, safeFetch, fetchWithRetry } from '../server/net/safeFetch.js';
 import { fixtureServer, type Fixture } from './helpers.js';
 
@@ -19,7 +21,22 @@ describe('SSRF defenses', () => {
       expect(() => validateUrl(normalizeUserUrl(u)), u).toThrow();
   });
   it('blocks hostnames that resolve to loopback (DNS check at connect time)', async () => {
-    await expect(safeFetch('http://localtest.me/')).rejects.toThrow(); // either blocked_ip or network error offline; never a response
+    // Exercise the real socket lookup guard without depending on external DNS
+    // or an environment proxy that might resolve the hostname on our behalf.
+    const originalAgent = http.globalAgent;
+    const testAgent = new http.Agent();
+    const lookup = vi.spyOn(dns, 'lookup').mockImplementation(((_hostname: string, _options: dns.LookupAllOptions, cb: (err: NodeJS.ErrnoException | null, addresses: dns.LookupAddress[]) => void) => {
+      cb(null, [{ address: '127.0.0.1', family: 4 }]);
+    }) as typeof dns.lookup);
+    http.globalAgent = testAgent;
+    try {
+      await expect(safeFetch('http://loopback.test/')).rejects.toMatchObject({ code: 'blocked_ip' });
+      expect(lookup).toHaveBeenCalledWith('loopback.test', expect.objectContaining({ all: true }), expect.any(Function));
+    } finally {
+      http.globalAgent = originalAgent;
+      testAgent.destroy();
+      lookup.mockRestore();
+    }
   });
 });
 
