@@ -5,7 +5,8 @@ builder = "RAILPACK"
 buildCommand = "npm run build"
 
 [deploy]
-startCommand = "npm start"
+# Run node directly: an `npm start` wrapper stays resident for the life of the service. The V8 flag keeps the young generation small.
+startCommand = "node --max-semi-space-size=2 dist/server/index.js"
 healthcheckPath = "/health"
 healthcheckTimeout = 60
 restartPolicyType = "ON_FAILURE"
