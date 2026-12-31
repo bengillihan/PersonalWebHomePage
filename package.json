@@ -49,5 +49,11 @@
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.4",
     "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "@fastify/static": {
+      "glob": "15.0.5"
+    },
+    "minimatch": "11.0.25"
   }
 }
